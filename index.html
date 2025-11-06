@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventify - Events Simplified</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #001133;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(0, 0, 50, 0.8);
+      box-sizing: border-box;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    nav .logo img {
+      height: 60px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      display: inline;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00aaff;
+    }
+
+    .btn-nav {
+      background: #0044cc;
+      padding: 10px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: url('https://media-api.xogrp.com/images/36fd13e4-7636-442f-8452-ae3aba0e96d5~sc_675.375?quality=90') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,50,0.7);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 20px;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      font-family: 'Times New Roman';
+      font-style: italic;
+    }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 20px;
+      color: #ccc;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #0055ff;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Common Section Background */
+    section {
+      position: relative;
+      background: url('WhatsApp Image 2025-10-03 at 17.43.22_0c6e3af3.jpg') no-repeat center center/cover;
+      padding: 100px 80px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,50,0.75);
+      z-index: 0;
+    }
+
+    section * {
+      position: relative;
+      z-index: 1;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      color: #00aaff;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      font-size: 1.1rem;
+      color: #ddd;
+      max-width: 900px;
+      margin: 0 auto 50px;
+      line-height: 1.7;
+    }
+
+    /* Services */
+    .services-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .service-card {
+      background: rgba(0, 20, 80, 0.8);
+      border-radius: 20px;
+      padding: 30px;
+      width: 280px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      background: rgba(0, 50, 150, 0.9);
+    }
+
+    .service-card h3 {
+      color: #00ccff;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    /* Events */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .event-item {
+      background: rgba(0, 20, 80, 0.8);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .event-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .event-item h3 {
+      margin: 15px;
+      color: #00ccff;
+    }
+
+    .event-item p {
+      margin: 0 15px 20px;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: transform 0.4s ease, opacity 0.4s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(0, 20, 80, 0.85);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .contact-container input,
+    .contact-container textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .contact-container button {
+      background: #0055ff;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .contact-container button:hover {
+      background: #0077ff;
+    }
+
+    footer {
+      background: rgba(0, 0, 60, 0.8);
+      text-align: center;
+      padding: 20px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="C:\Users\Admin\Desktop\WhatsApp_Image_2025-10-03_at_16.21.44_c8f299d9-removebg-preview.png" alt="Eventify Logo"> 
+    </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="btn-nav">Sign in</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>EVENTIFY</h1>
+      <h2>Events Simplified</h2>
+      <p>We organize unforgettable weddings, birthday parties, corporate events, and celebrations with ease and elegance.</p>
+      <button class="btn btn-primary">Plan Your Event</button>
+      <button class="btn btn-primary">Explore Services</button>
+    </div>
+  </div>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h2>Welcome to Eventify</h2>
+    <p>At Eventify, we turn your special moments into timeless memories. Our expert planners, designers, and coordinators work tirelessly to ensure every event — from a cozy birthday party to a grand corporate celebration — is executed with perfection, creativity, and style.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="services-container">
+      <div class="service-card">
+        <h3>Wedding Planning</h3>
+        <p>From theme selection to flawless execution, we create dream weddings that reflect your love story.</p>
+      </div>
+      <div class="service-card">
+        <h3>Birthday Parties</h3>
+        <p>Fun, themed, and full of life — we make every birthday celebration unforgettable for all ages.</p>
+      </div>
+      <div class="service-card">
+        <h3>Corporate Events</h3>
+        <p>We organize professional, engaging, and seamless corporate events that leave lasting impressions.</p>
+      </div>
+      <div class="service-card">
+        <h3>Concerts & Shows</h3>
+        <p>From stage setup to lighting and crowd management, we handle every detail with precision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events">
+    <h2>Recent Events</h2>
+    <div class="events-grid">
+      <div class="event-item">
+        <img src="https://www.theknot.com/tk-media/images/18b39993-49ca-4f55-9cdf-9bdbe285e955" alt="Wedding Event">
+        <h3>Elegant Wedding Ceremony</h3>
+        <p>A fairytale wedding with royal decor and mesmerizing floral arrangements.</p>
+      </div>
+      <div class="event-item">
+        <img src="https://media.henrybonas.com/uploads/2023/11/RH323-6630-1-scaled.jpg?w=1024&h=729&scale.option=fill&cw=1024&ch=729&cx=center&cy=center" alt="Birthday Celebration">
+        <h3>Luxury Birthday Bash</h3>
+        <p>Celebrating life’s milestones with style, color, and unforgettable experiences.</p>
+      </div>
+      <div class="event-item">
+        <img src="https://media.henrybonas.com/uploads/2020/06/HBA-161-e1648724234439.jpg?w=1024&h=427&scale.option=fill&cw=1024&ch=427&cx=center&cy=center" alt="Corporate Event">
+        <h3>Annual Business Meet</h3>
+        <p>A high-profile corporate event designed for engagement and brand growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <h2>Our Gallery</h2>
+    <p>Take a look at some of our most stunning event setups and decor moments.</p>
+    <div class="gallery-grid">
+      <div class="g-item">
+        <img src="https://i0.wp.com/decorsutrablog.com/wp-content/uploads/2022/06/nayanathara-wedding3.jpg?resize=819%2C1024&ssl=1" alt="Gallery Image 1">
+        <h3>Nayanthara's Wedding Ceremony</h3>
+      </div>
+      <div class="g-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHzjqhkfEo0zGaMry7HH7tMRz_MPvgEde8PA&s" alt="Gallery Image 2">
+        <h3>Nick and Carrie proposal</h3>
+      </div>
+      <div class="g-item">
+        <img src="https://im.whatshot.in/img/2018/Oct/sugar-factory-cropped-1540280695.jpg" alt="Gallery Image 3">
+        <h3>Exorbitant event in bangalore</h3>
+      </div>
+      <div class="g-item">
+        <img src="https://img.freepik.com/premium-photo/birthday-outdoor-before-party-balloons-cake_576739-132.jpg" alt="Gallery Image 4">
+        <h3>Birthday party in resort</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to bring your dream event to life. Get in touch with our team today!</p>
+    <div class="contact-container">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Feedback" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+<hr style="margin: 30px 0; border: 0; height: 1px; background: #0077ff; opacity: 0.5;">
+
+    <h3 style="color: #00ccff; margin-bottom: 15px;">Our Team Contacts</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; text-align: left;">
+      <div>
+        <p><strong>Pavithra - CEO</strong><br>📞 +91 73057 40850 </p>
+      </div>
+      <div>
+        <p><strong>Manha Tabassam - COO</strong><br>📞 +91 96000 37428</p>
+      </div>
+      <div>
+        <p><strong>Srinidhi - CFO</strong><br>📞 +91 81482 24165</p>
+      </div>
+      <div>
+        <p><strong>Nikitha - CMO</strong><br>📞 +91 89258 08111</p>
+      </div>
+      <div>
+        <p><strong>Jenita Agnes - CTO</strong><br>📞 +91 98946 47606</p>
+      </div>
+      <div>
+        <p><strong>Adhiya - CSO</strong><br>📞 +91 78714 57128</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <p>© 2025 Eventify | Designed with ❤ to make your events unforgettable</p>
+  </footer>
+
+</body>
+</html>
